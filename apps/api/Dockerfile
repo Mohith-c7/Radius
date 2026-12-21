@@ -4,7 +4,7 @@
 # Base images are pinned by digest; the tag in each FROM line is what Dependabot
 # (package-ecosystem: docker) reads and bumps together with the digest.
 
-FROM ghcr.io/astral-sh/uv:0.12.20@sha256:100047e74f30778ab704942321a09750d6158739573ff58bf3924085cc6cd2d8 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # ---- builder: install dependencies exactly as locked in uv.lock (uv verifies the
 # hashes recorded there). No compiler is needed: UV_NO_BUILD makes the build fail
