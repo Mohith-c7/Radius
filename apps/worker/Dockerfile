@@ -11,10 +11,10 @@
 #            CLI talks to a daemon you provide (mounted socket or DOCKER_HOST);
 #            see docs/security/EXECUTION_ISOLATION.md and CONTAINERS.md.
 
-FROM ghcr.io/astral-sh/uv:0.12.20@sha256:100047e74f30778ab704942321a09750d6158739573ff58bf3924085cc6cd2d8 AS uv
-FROM docker:29-cli@sha256:5e6baf67325a79f64ed3bed6863954d5e05d0f3d4e57cbdb14809346814bbfdb AS docker-cli
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
+FROM docker:29-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439 AS docker-cli
 
-FROM python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 AS builder
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS builder
 
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_PYTHON_DOWNLOADS=never \
@@ -34,7 +34,7 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     for e in $(echo "${RADIUS_EXTRAS}" | tr -d '[]' | tr ',' ' '); do extras="$extras --extra $e"; done; \
     uv sync --frozen --no-dev --no-install-project --python /usr/local/bin/python $extras
 
-FROM python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 AS base
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS base
 
 ARG RADIUS_VERSION=0.1.0
 ARG VCS_REF=unknown
